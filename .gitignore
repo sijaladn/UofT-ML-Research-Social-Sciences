@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+.env
+
+# Local research data and derived artifacts
+data/*
+!data/README.md
+outputs/*
+!outputs/README.md
+experiments/*
+!experiments/README.md
+
+# Large or local-only reference material
+RIFL-Parent_Training Manual_July2020(1).pdf
+reports/RIFL_Parent_Training_Manual_July2020_extracted.txt
+
+# Model caches
+*.pkl
