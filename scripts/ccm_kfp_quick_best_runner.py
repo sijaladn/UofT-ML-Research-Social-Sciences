@@ -59,6 +59,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", default="outputs/ccm_kfp_quick_best")
     parser.add_argument("--cache-dir", default="outputs/ccm_kfp_exhaustive_search/cache")
     parser.add_argument("--regime", default="ccm_v1__kfp_v1")
+    parser.add_argument(
+        "--transcript-features",
+        nargs="*",
+        default=list(TRANSCRIPT_FEATURES),
+        choices=list(TRANSCRIPT_FEATURES),
+    )
+    parser.add_argument(
+        "--family-features",
+        nargs="*",
+        default=list(FAMILY_FEATURES),
+        choices=list(FAMILY_FEATURES),
+    )
     parser.add_argument("--outer-splits", type=int, default=5)
     parser.add_argument("--inner-splits", type=int, default=4)
     parser.add_argument("--n-jobs", type=int, default=2)
@@ -183,6 +195,8 @@ def main() -> None:
     print("====================================================================")
     print(f"Device: {device}")
     print(f"Regime: {args.regime}")
+    print(f"Transcript feature sets: {list(args.transcript_features)}")
+    print(f"Family feature sets: {list(args.family_features)}")
     print()
 
     scores = load_combined_scores(args)
@@ -213,7 +227,7 @@ def main() -> None:
     transcript_summaries = []
     transcript_folds = {}
     print("[Transcript]")
-    for name in TRANSCRIPT_FEATURES:
+    for name in args.transcript_features:
         fold_df, summary = eval_small_nested(
             frame=frame,
             X=transcript_feature_sets[name],
@@ -248,7 +262,7 @@ def main() -> None:
     family_folds = {}
     print()
     print("[Family]")
-    for name in FAMILY_FEATURES:
+    for name in args.family_features:
         fold_df, summary = eval_small_nested(
             frame=family_frame,
             X=family_feature_sets[name],

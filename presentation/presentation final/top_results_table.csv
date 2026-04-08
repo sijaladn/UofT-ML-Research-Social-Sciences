@@ -1,0 +1,5 @@
+story_role,task,level,representation,model,metric,score
+Main headline,Regression,family,Family longformer + numeric/proxy/meta,ElasticNet,val MAE,0.4151
+Best family sensitivity (quantile bins),Ordinal (quantile 3-bin),family,Family longformer + numeric/proxy/meta,Mixed fold winners,QWK,0.4189
+Best transcript sensitivity (quantile bins),Ordinal (quantile 3-bin),transcript,Longformer + numeric/proxy/meta,SVC-rbf,QWK,0.4108
+Main transcript ordinal (fixed bins),Ordinal (fixed 3-bin),transcript,Longformer frozen,SVC-rbf / ExtraTrees,QWK,0.3180

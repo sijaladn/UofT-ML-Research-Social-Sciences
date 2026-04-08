@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 from docx import Document
 
+from combined_ccm_kfp_dataset import build_docx_index
+from combined_ccm_kfp_dataset import load_combined_dataset
 from frozen_encoder_linear_baselines import choose_device
 from frozen_encoder_linear_baselines import clean_for_embedding
 from frozen_encoder_linear_baselines import nested_group_cv_linear
@@ -21,11 +23,8 @@ from frozen_encoder_linear_baselines import set_global_determinism
 from rifl_baseline import RIFL_ITEM_COLS
 from rifl_baseline import extract_body_paragraphs
 from rifl_baseline import load_docx_root
-from rifl_baseline import normalize_family_id
 from rifl_baseline import normalize_transcription_key
 from rifl_baseline import transcript_features_from_docx
-from rifl_combined_top2_runner import _normalize_id_text
-from rifl_combined_top2_runner import build_docx_index
 from rifl_combined_top2_runner import nested_group_cv_evaluate
 from rifl_slice_rankings_runner import build_transformer_embeddings
 from rifl_slice_rankings_runner import embedding_summary_row
@@ -708,50 +707,12 @@ def write_book_style_docx(
 
 
 def load_block_rows(args: argparse.Namespace) -> pd.DataFrame:
-    raw = pd.read_excel(
-        Path(args.scores_path),
+    return load_combined_dataset(
+        scores_path=args.scores_path,
         sheet_name=args.scores_sheet,
-        header=args.scores_header_row,
-    ).copy()
-    usable = raw[raw["Availability"].astype(str).str.strip().str.lower() == "usable"].copy()
-
-    ccm = usable[
-        (usable["Cohort"].astype(str).str.upper() == "CCM")
-        & (usable["Task"].astype(str).str.upper() == "BLOCK")
-        & usable["Transcript_Name"].notna()
-    ].copy()
-    ccm["ID"] = ccm["ID"].map(_normalize_id_text)
-    ccm["Transcription File"] = ccm["Transcript_Name"].astype(str).str.strip()
-
-    kfp = usable[
-        (usable["Cohort"].astype(str).str.upper() == "KFP")
-        & usable["Dyad"].isin([3, 4])
-        & usable["sibnumber"].notna()
-    ].copy()
-    kfp["ID"] = kfp["ID"].map(_normalize_id_text)
-    kfp["Transcription File"] = kfp.apply(
-        lambda row: f"{row['ID']}_S{int(row['sibnumber'])}_Block.docx",
-        axis=1,
+        header_row=args.scores_header_row,
+        task_filter=("BLOCK",),
     )
-
-    keep_cols = [
-        "Full_ID_Name",
-        "Cohort",
-        "ID",
-        "Task",
-        "Dyad",
-        "sibnumber",
-        "Transcription File",
-        "RIFL_Total",
-        *RIFL_ITEM_COLS,
-    ]
-    frame = pd.concat([ccm[keep_cols], kfp[keep_cols]], ignore_index=True)
-    frame["source_row_id"] = frame["Full_ID_Name"].astype(str)
-    frame["family_id_norm"] = frame["ID"].map(normalize_family_id)
-    frame["transcription_key_norm"] = frame["Transcription File"].map(normalize_transcription_key)
-    frame = frame[frame["family_id_norm"].astype(str).str.len() > 0].copy()
-    frame = frame.reset_index(drop=True)
-    return frame
 
 
 def convert_block_transcripts(args: argparse.Namespace, frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:

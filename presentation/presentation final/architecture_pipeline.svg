@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="980" viewBox="0 0 1780 980">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f1e8"/>
+      <stop offset="100%" stop-color="#f2ede4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#17313a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto">
+      <path d="M0,0 L16,8 L0,16 z" fill="#4c6a72"/>
+    </marker>
+  </defs>
+
+  <rect width="1780" height="980" fill="url(#bg)"/>
+
+  <text x="90" y="92" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#19323c">
+    Thesis Modeling Pipeline
+  </text>
+  <text x="90" y="136" font-family="Arial, sans-serif" font-size="21" fill="#42606a">
+    From cleaned transcript data to grouped-CV regression, ordinal readouts, and appendix context
+  </text>
+
+  <rect x="50" y="210" rx="30" ry="30" width="300" height="470" fill="#dfeae4" stroke="#7ea193" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="50" y="210" rx="30" ry="30" width="300" height="86" fill="#cfded6"/>
+  <text x="85" y="263" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.8" fill="#4b6d61">1. DATA SOURCES</text>
+  <text x="85" y="330" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19323c">Combined inputs</text>
+  <text x="85" y="375" font-family="Arial, sans-serif" font-size="17" fill="#19323c">
+    <tspan x="85" dy="0">• CCM + KFP score sheets</tspan>
+    <tspan x="85" dy="34">• DOCX / PDF transcripts</tspan>
+    <tspan x="85" dy="34">• Family IDs and dyad filters</tspan>
+    <tspan x="85" dy="34">• Book / block task labels</tspan>
+    <tspan x="85" dy="34">• Cleaned modeling rows</tspan>
+  </text>
+
+  <rect x="410" y="210" rx="30" ry="30" width="300" height="470" fill="#f0dfc7" stroke="#c48b4f" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="410" y="210" rx="30" ry="30" width="300" height="86" fill="#ead1af"/>
+  <text x="445" y="263" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.8" fill="#8c6639">2. CLEANING</text>
+  <text x="445" y="330" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19323c">Alignment and views</text>
+  <text x="445" y="375" font-family="Arial, sans-serif" font-size="17" fill="#19323c">
+    <tspan x="445" dy="0">• Normalize transcript keys</tspan>
+    <tspan x="445" dy="34">• Parse turns and speakers</tspan>
+    <tspan x="445" dy="34">• Repair family alignment</tspan>
+    <tspan x="445" dy="34">• Build transcript view</tspan>
+    <tspan x="445" dy="34">• Build family view</tspan>
+  </text>
+
+  <rect x="770" y="210" rx="30" ry="30" width="300" height="470" fill="#dce8f2" stroke="#5f88ac" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="770" y="210" rx="30" ry="30" width="300" height="86" fill="#cfe0ef"/>
+  <text x="805" y="263" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.8" fill="#496a88">3. FEATURES</text>
+  <text x="805" y="330" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19323c">Representation building</text>
+  <text x="805" y="375" font-family="Arial, sans-serif" font-size="17" fill="#19323c">
+    <tspan x="805" dy="0">• Numeric interaction features</tspan>
+    <tspan x="805" dy="34">• RIFL item proxies</tspan>
+    <tspan x="805" dy="34">• Frozen Longformer embeddings</tspan>
+    <tspan x="805" dy="34">• Transcript/family hybrids</tspan>
+    <tspan x="805" dy="34">• Fixed and quantile bins</tspan>
+  </text>
+
+  <rect x="1130" y="210" rx="30" ry="30" width="300" height="470" fill="#e6daea" stroke="#94789a" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="1130" y="210" rx="30" ry="30" width="300" height="86" fill="#dac8e0"/>
+  <text x="1165" y="263" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.8" fill="#775a7d">4. MODELING</text>
+  <text x="1165" y="330" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19323c">Grouped evaluation</text>
+  <text x="1165" y="375" font-family="Arial, sans-serif" font-size="17" fill="#19323c">
+    <tspan x="1165" dy="0">• Family-grouped outer CV</tspan>
+    <tspan x="1165" dy="34">• Inner model selection</tspan>
+    <tspan x="1165" dy="34">• MAE on held-out folds</tspan>
+    <tspan x="1165" dy="34">• QWK, macro F1, BA</tspan>
+    <tspan x="1165" dy="34">• Confusion matrices + ranking</tspan>
+  </text>
+
+  <rect x="1490" y="210" rx="30" ry="30" width="240" height="470" fill="#dee7d8" stroke="#7a9a64" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="1490" y="210" rx="30" ry="30" width="240" height="86" fill="#d0dcc5"/>
+  <text x="1518" y="263" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.8" fill="#5d7c4a">5. OUTPUTS</text>
+  <text x="1518" y="330" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19323c">Results</text>
+  <text x="1518" y="375" font-family="Arial, sans-serif" font-size="17" fill="#19323c">
+    <tspan x="1518" dy="0">• Regression snapshot</tspan>
+    <tspan x="1518" dy="34">• Ordinal results table</tspan>
+    <tspan x="1518" dy="34">• 3 confusion matrices</tspan>
+    <tspan x="1518" dy="34">• Appendix benchmark</tspan>
+    <tspan x="1518" dy="34">• Deck + visuals</tspan>
+  </text>
+
+  <line x1="360" y1="446" x2="398" y2="446" stroke="#4c6a72" stroke-width="5" marker-end="url(#arrow)"/>
+  <line x1="720" y1="446" x2="758" y2="446" stroke="#4c6a72" stroke-width="5" marker-end="url(#arrow)"/>
+  <line x1="1080" y1="446" x2="1118" y2="446" stroke="#4c6a72" stroke-width="5" marker-end="url(#arrow)"/>
+  <line x1="1440" y1="446" x2="1478" y2="446" stroke="#4c6a72" stroke-width="5" marker-end="url(#arrow)"/>
+
+  <circle cx="378" cy="446" r="5" fill="#4c6a72"/>
+  <circle cx="738" cy="446" r="5" fill="#4c6a72"/>
+  <circle cx="1098" cy="446" r="5" fill="#4c6a72"/>
+  <circle cx="1458" cy="446" r="5" fill="#4c6a72"/>
+
+  <rect x="90" y="760" rx="24" ry="24" width="1580" height="125" fill="#fffdfa" stroke="#d4ccc1" stroke-width="2"/>
+  <text x="125" y="815" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#19323c">
+    Main thesis readout: grouped-CV results on cleaned CCM+KFP data.
+  </text>
+  <text x="125" y="852" font-family="Arial, sans-serif" font-size="21" fill="#35505a">
+    Separate fixed-split benchmark is kept in the appendix because it is a different evaluation setup.
+  </text>
+</svg>

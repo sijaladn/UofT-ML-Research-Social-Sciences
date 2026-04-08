@@ -22,9 +22,12 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from combined_ccm_kfp_dataset import PRIMARY_KFP_DYADS
+from combined_ccm_kfp_dataset import build_docx_index
+from combined_ccm_kfp_dataset import load_combined_dataset
+from combined_ccm_kfp_dataset import normalize_id_text as _normalize_id_text
 from rifl_baseline import RIFL_ITEM_COLS
 from rifl_baseline import compute_target_with_fold_safe_imputation
-from rifl_baseline import normalize_family_id
 from rifl_baseline import normalize_transcription_key
 from rifl_baseline import transcript_features_from_docx
 
@@ -50,9 +53,6 @@ NUMERIC_FEATURES = [
     "total_duration",
     "task_is_book",
 ]
-
-PRIMARY_KFP_DYADS = {3, 4}
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -98,82 +98,11 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_combined_scores(args: argparse.Namespace) -> pd.DataFrame:
-    raw = pd.read_excel(
-        Path(args.scores_path),
+    return load_combined_dataset(
+        scores_path=args.scores_path,
         sheet_name=args.scores_sheet,
-        header=args.scores_header_row,
-    ).copy()
-
-    usable = raw[raw["Availability"].astype(str).str.strip().str.lower() == "usable"].copy()
-
-    ccm = usable[usable["Cohort"].astype(str).str.upper() == "CCM"].copy()
-    ccm = ccm[ccm["Transcript_Name"].notna()].copy()
-    ccm["Transcription File"] = ccm["Transcript_Name"].astype(str).str.strip()
-
-    kfp = usable[usable["Cohort"].astype(str).str.upper() == "KFP"].copy()
-    kfp = kfp[kfp["Dyad"].isin(PRIMARY_KFP_DYADS)].copy()
-    kfp = kfp[kfp["sibnumber"].notna()].copy()
-    kfp["ID"] = kfp["ID"].map(_normalize_id_text)
-    kfp["Transcription File"] = kfp.apply(
-        lambda row: f"{row['ID']}_S{int(row['sibnumber'])}_Block.docx",
-        axis=1,
+        header_row=args.scores_header_row,
     )
-
-    keep_cols = [
-        "Full_ID_Name",
-        "Cohort",
-        "ID",
-        "Task",
-        "Dyad",
-        "sibnumber",
-        "Transcription File",
-        "RIFL_Total",
-        *RIFL_ITEM_COLS,
-    ]
-    combined = pd.concat([ccm[keep_cols], kfp[keep_cols]], ignore_index=True)
-    combined["source_row_id"] = combined["Full_ID_Name"].astype(str)
-    combined["ID"] = combined["ID"].map(_normalize_id_text)
-    combined["family_id_norm"] = combined["ID"].map(normalize_family_id)
-    combined = combined[combined["family_id_norm"].astype(str).str.len() > 0].copy()
-    combined = combined.reset_index(drop=True)
-    return combined
-
-
-def _normalize_id_text(value: object) -> str:
-    if value is None or (isinstance(value, float) and np.isnan(value)):
-        return ""
-    text = str(value).strip()
-    if text.endswith(".0"):
-        text = text[:-2]
-    return text
-
-
-def build_docx_index(roots: list[Path]) -> dict[str, Path]:
-    mapping: dict[str, Path] = {}
-    duplicates = set()
-
-    for root in roots:
-        if not root.exists():
-            raise FileNotFoundError(f"Transcript root not found: {root}")
-        for path in sorted(root.rglob("*.docx")):
-            key = normalize_transcription_key(path.stem)
-            current = mapping.get(key)
-            if current is None:
-                mapping[key] = path
-                continue
-
-            current_is_ts = current.name.lower().endswith("_ts.docx")
-            new_is_ts = path.name.lower().endswith("_ts.docx")
-            if current_is_ts and not new_is_ts:
-                mapping[key] = path
-                continue
-            if current != path and current_is_ts == new_is_ts:
-                duplicates.add(key)
-
-    if duplicates:
-        preview = ", ".join(sorted(duplicates)[:20])
-        raise ValueError(f"Duplicate normalized DOCX keys detected: {preview}")
-    return mapping
 
 
 def build_features(frame: pd.DataFrame, ccm_root: Path, kfp_root: Path) -> pd.DataFrame:

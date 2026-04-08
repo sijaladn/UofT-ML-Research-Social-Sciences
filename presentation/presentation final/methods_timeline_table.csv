@@ -1,0 +1,9 @@
+step,stage,main_change,level,metric,score,takeaway
+1,Legacy baseline,Book-only family numeric baseline,family,val MAE,0.3475,Best early CCM baseline on the original book-only setup.
+2,Frozen encoder comparison,"Compared numeric, proxy, style, dynamics, and frozen embeddings",family,val MAE,0.4347,Frozen encoders did not beat the numeric winner in the legacy setup.
+3,RIFL item proxy,Added RIFL item proxies to the numeric baseline,family,val MAE,0.4274,Proxy features improved on the frozen-comparison winner.
+4,Combined transcript benchmark,Moved to cleaned combined CCM+KFP transcript modeling,transcript,val MAE,0.4626,Strongest transcript grouped-CV regression before family aggregation.
+5,Combined numeric rerun,Re-tested numeric features on the cleaned combined dataset,transcript,val MAE,0.5280,Confirmed numeric-only features lagged on the combined data.
+6,Family aggregation probe,Aggregated to family level and added hybrid longformer features,family,val MAE,0.4265,First major improvement over the transcript benchmark.
+7,Final targeted family sweep,Refined the family hybrid setup with targeted reruns,family,val MAE,0.4151,Final grouped-CV regression headline for the thesis story.
+8,Ordinal extension,Added 3-bin ordinal framing after the regression sweep,family,QWK,0.4189,Quantile bins gave the strongest saved ordinal ranking result.

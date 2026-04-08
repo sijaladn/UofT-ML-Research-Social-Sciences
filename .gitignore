@@ -9,6 +9,7 @@ __pycache__/
 # Local research data and derived artifacts
 data/*
 !data/README.md
+New data/
 outputs/*
 !outputs/README.md
 experiments/*

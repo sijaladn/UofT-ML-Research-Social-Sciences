@@ -1,0 +1,4 @@
+appendix_item,setup,task,metric,score,note
+Full-set benchmark,Provided 1024 + top275 linear SVR,Regression,test MAE,0.4017,Fixed split on RIFL_avg; appendix only.
+Action-subset benchmark,My Distil + PCA,Regression,test MAE,0.3801,Action subset fixed split; appendix only.
+Attached-table classifier,Provided 1024 + top275 RF,Rounded-label classification,test QWK,0.4655,Rounded labels; not comparable to grouped-CV thesis rows.

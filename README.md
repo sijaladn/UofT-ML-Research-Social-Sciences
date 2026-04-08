@@ -66,12 +66,48 @@ This repository intentionally uses simple predictive heads rather than end-to-en
   - reruns of top numeric families on the combined dataset
 - `scripts/rifl_slice_rankings_runner.py`
   - slice-level comparisons across `CCM`, `KFP`, `book`, and `block`
+- `scripts/rifl_item_proxy_runner.py`
+  - RIFL item proxy features with Ridge and ElasticNet; no transformer encoders used
+- `scripts/elasticnet_frozen_targets.py`
+  - ElasticNet-only nested GroupKFold evaluation for numeric, SBERT, and DistilBERT representations across `RIFL_Total` and `RIFL_1` to `RIFL_11`
+- `scripts/build_supervisor_review_table.py`
+  - builds the supervisor review table with recalculated word counts and prior QC alignment
+- `scripts/supervisor_split_benchmark.py`
+  - fixed `train/val/test` benchmarking on the supervisor-provided split package, including selector-based top-275 variants and matched action-subset comparisons
+- `scripts/supervisor_split_utils.py`
+  - shared data-loading and ID-normalisation utilities for the supervisor-split benchmark package
+- `scripts/run_attached_table_reproduction.py`
+  - reproduces the supervisor-provided attached markdown table on the supervisor split without rerunning the full grid
+- `scripts/recover_supervisor_archive_manifest.py`
+  - inspects the encrypted supervisor archive and records whether a missing table attachment is present
+- `scripts/build_combined_dataset_audit.py`
+  - builds the dyad-corrected combined dataset plus workbook/transcript audit outputs
+- `scripts/combined_ccm_kfp_dataset.py`
+  - shared dataset-loading and QC utilities for the combined CCM+KFP workbook
+- `scripts/add_missing_in_transcripts_column.py`
+  - updates and aligns transcript-derived columns in Cognitive_Sensitivity_Time4 Excel workbooks from DOCX source files
+- `scripts/ccm_kfp_ordinal_runner.py`
+  - grouped ordinal-classification experiments on the cleaned combined CCM+KFP dataset
+- `scripts/ccm_kfp_ordinal_exhaustive_search.py`
+  - exhaustive ordinal classification search across model families and feature sets on the combined CCM+KFP dataset
+- `scripts/build_ordinal_binning_note.py`
+  - exports threshold, class-balance, and interpretation notes for the ordinal binning runs
 - `scripts/block_book_style_experiment.py`
   - block-to-book transcript conversion experiments
 - `scripts/ccm_kfp_exhaustive_runner.py`
   - broader source-regime screening for combined `CCM + KFP`
+- `scripts/ccm_kfp_targeted_runner.py`
+  - targeted follow-up sweeps on the combined CCM+KFP dataset based on exhaustive screening results
+- `scripts/ccm_kfp_quick_best_runner.py`
+  - fast rerun of best-known combined CCM+KFP configurations for rapid iteration
 - `scripts/ccm_kfp_family_all_targets_runner.py`
   - family-level all-target evaluation for `RIFL_Total` and `RIFL_1` to `RIFL_11`
+- `scripts/final_targeted_sweeps.py`
+  - final targeted model sweeps integrating results from exhaustive and ordinal runners for thesis reporting
+- `scripts/build_condensed_results_catalog.py`
+  - assembles a condensed annotated results catalog CSV (`final_results_catalog_with_explanations.csv`) across all experiment families
+- `scripts/build_thesis_results_exports.py`
+  - builds the master thesis results CSV, summary table, guide document, and CCM+KFP regression-vs-ordinal comparison output
 
 ## Setup
 
@@ -109,6 +145,96 @@ Run slice-level comparisons:
 python3 scripts/rifl_slice_rankings_runner.py
 ```
 
+Build the supervisor review table:
+
+```bash
+python3 scripts/build_supervisor_review_table.py
+```
+
+Run the supervisor split benchmark:
+
+```bash
+python3 scripts/supervisor_split_benchmark.py
+```
+
+Inspect the encrypted supervisor archive for missing attachments:
+
+```bash
+python3 scripts/recover_supervisor_archive_manifest.py --password <student_number>
+```
+
+Build the cleaned combined CCM+KFP audit package:
+
+```bash
+python3 scripts/build_combined_dataset_audit.py
+```
+
+Run ordinal classification on the cleaned combined dataset:
+
+```bash
+python3 scripts/ccm_kfp_ordinal_runner.py --evaluation-level family --label-scheme fixed_3bin
+```
+
+Build the ordinal binning note:
+
+```bash
+python3 scripts/build_ordinal_binning_note.py
+```
+
+Run RIFL item proxy experiments (linear models only):
+
+```bash
+python3 scripts/rifl_item_proxy_runner.py
+```
+
+Run ElasticNet-only nested evaluation for RIFL_Total and item-level targets:
+
+```bash
+python3 scripts/elasticnet_frozen_targets.py
+```
+
+Run the exhaustive ordinal classification search on the combined dataset:
+
+```bash
+python3 scripts/ccm_kfp_ordinal_exhaustive_search.py --evaluation-level family --label-scheme fixed_3bin
+```
+
+Run targeted CCM+KFP follow-up sweeps:
+
+```bash
+python3 scripts/ccm_kfp_targeted_runner.py
+```
+
+Run a quick rerun of the best-known combined CCM+KFP configurations:
+
+```bash
+python3 scripts/ccm_kfp_quick_best_runner.py
+```
+
+Reproduce the attached supervisor table benchmark without a full grid rerun:
+
+```bash
+python3 scripts/run_attached_table_reproduction.py
+```
+
+Update transcript-derived columns in the Cognitive_Sensitivity_Time4 workbooks:
+
+```bash
+python3 scripts/add_missing_in_transcripts_column.py --workbook <path_to_workbook> --transcript-dir <path_to_docx_dir>
+```
+
+Build the condensed annotated results catalog:
+
+```bash
+python3 scripts/build_condensed_results_catalog.py
+```
+
+Build the master thesis results exports (CSV, summary, guide, comparison table):
+
+```bash
+python3 scripts/build_thesis_results_exports.py
+```
+
 ## Data and Privacy
 
 This GitHub-facing version is code-first.
@@ -124,6 +250,7 @@ In particular:
 ## Notes on Reproducibility
 
 - grouped cross-validation is used to reduce family-level leakage
+- combined CCM+KFP KFP rows are explicitly restricted to primary caregiver dyads (`Dyad 3/4`)
 - frozen encoders are cached locally for efficiency
 - seeds are set in the main experiment runners where appropriate
 - the repository keeps exploratory and final-result scripts separate so the modeling path remains transparent
@@ -131,3 +258,12 @@ In particular:
 ## Status
 
 This repository reflects an active research codebase rather than a packaged library. The emphasis is on transparent experimental workflows, reproducible comparisons, and clear documentation of modeling decisions.
+
+The most recent phase of work focused on:
+
+- exhaustive and targeted model sweeps across the combined CCM+KFP dataset (`ccm_kfp_exhaustive_runner.py`, `ccm_kfp_targeted_runner.py`, `ccm_kfp_quick_best_runner.py`, `final_targeted_sweeps.py`)
+- ordinal classification experiments and exhaustive search (`ccm_kfp_ordinal_runner.py`, `ccm_kfp_ordinal_exhaustive_search.py`, `build_ordinal_binning_note.py`)
+- ElasticNet-only and RIFL item-level runs for cleaner thesis comparisons (`elasticnet_frozen_targets.py`, `rifl_item_proxy_runner.py`)
+- supervisor split utilities and attached-table reproduction (`supervisor_split_utils.py`, `run_attached_table_reproduction.py`)
+- combined dataset loading utilities and workbook column alignment (`combined_ccm_kfp_dataset.py`, `add_missing_in_transcripts_column.py`)
+- final thesis export tooling producing the master results CSV, summary, guide, and regression-vs-ordinal comparison (`build_condensed_results_catalog.py`, `build_thesis_results_exports.py`)

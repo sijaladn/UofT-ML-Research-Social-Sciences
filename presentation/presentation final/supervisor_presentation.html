@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thesis Presentation</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --paper: #fffdf8;
+      --paper-2: #f8f3ea;
+      --ink: #17313a;
+      --muted: #61757d;
+      --line: #d7cbbd;
+      --deep: #12343d;
+      --deep-2: #1d4d59;
+      --accent: #c77f4a;
+      --accent-soft: #f5e3d4;
+      --mint: #dcece6;
+      --shadow: 0 24px 72px rgba(17, 42, 48, 0.14);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(199, 127, 74, 0.12), transparent 24rem),
+        radial-gradient(circle at top right, rgba(29, 77, 89, 0.14), transparent 26rem),
+        linear-gradient(180deg, #efe8dc 0%, var(--bg) 42%, #f6f2ea 100%);
+      color: var(--ink);
+      font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    }
+    .rail {
+      position: fixed;
+      top: 24px;
+      left: 20px;
+      width: 184px;
+      padding: 18px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 24px;
+      background: rgba(18, 52, 61, 0.88);
+      box-shadow: 0 18px 48px rgba(12, 32, 38, 0.24);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .rail h1 {
+      margin: 0 0 10px;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: #f8f4ec;
+    }
+    .rail p {
+      margin: 0 0 14px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: rgba(248, 244, 236, 0.74);
+    }
+    .rail nav {
+      display: grid;
+      gap: 8px;
+    }
+    .rail a {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 10px;
+      border-radius: 14px;
+      color: #f5eee5;
+      text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+    .rail a:hover {
+      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .rail .index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .rail .label {
+      font-size: 0.82rem;
+      line-height: 1.25;
+    }
+    .wrap {
+      margin-left: 228px;
+      padding: 24px 28px 72px;
+    }
+    .slide {
+      position: relative;
+      min-height: calc(100vh - 48px);
+      padding: 34px 38px 38px;
+      margin: 0 0 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 252, 245, 0.97)),
+        var(--paper);
+      border: 1px solid rgba(112, 93, 74, 0.16);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      page-break-after: always;
+      animation: rise 420ms ease both;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, var(--deep), var(--accent));
+      opacity: 0.95;
+    }
+    .slide.cover {
+      background:
+        radial-gradient(circle at top right, rgba(199, 127, 74, 0.18), transparent 24rem),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.06), transparent 45%),
+        linear-gradient(180deg, var(--deep) 0%, #173f49 100%);
+      color: #f8f4ec;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .slide.cover::before {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.75), rgba(255, 221, 191, 0.8));
+    }
+    .eyebrow {
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cover .eyebrow {
+      color: rgba(248, 244, 236, 0.7);
+    }
+    h1, h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+    h1 {
+      max-width: 11ch;
+      font-size: clamp(3rem, 5vw, 4.8rem);
+    }
+    h2 {
+      max-width: 13ch;
+      font-size: clamp(2.2rem, 3.2vw, 3.3rem);
+    }
+    .slide-head {
+      display: flex;
+      gap: 16px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .pill {
+      flex: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      color: var(--deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cover .pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff8f0;
+    }
+    .take {
+      max-width: 34ch;
+      margin: 16px 0 24px;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      line-height: 1.36;
+      color: #24434c;
+      font-weight: 700;
+    }
+    .cover .take {
+      color: rgba(248, 244, 236, 0.9);
+    }
+    .lede {
+      max-width: 62ch;
+      margin: 0 0 18px;
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+    .cover .lede {
+      color: rgba(248, 244, 236, 0.8);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.95fr);
+      gap: 26px;
+      align-items: end;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .stat .value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .stat .label {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: rgba(248, 244, 236, 0.78);
+    }
+    .hero-note {
+      padding: 18px 20px;
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(248, 244, 236, 0.82);
+      line-height: 1.55;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fffdf9, #f8f2e9);
+      border: 1px solid rgba(113, 92, 70, 0.16);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: var(--deep);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+    .metric-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 0;
+    }
+    .metric {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--deep);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .metric.alt {
+      background: var(--accent-soft);
+    }
+    .note-box {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #f8f4ea, #f1e8db);
+      border: 1px solid rgba(122, 96, 71, 0.14);
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .callout {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--mint);
+      border: 1px solid rgba(91, 128, 114, 0.16);
+      color: #29464f;
+      line-height: 1.55;
+    }
+    .callout.warn {
+      background: #f8ebdf;
+      border-color: rgba(199, 127, 74, 0.18);
+      color: #694124;
+    }
+    .compact-list {
+      display: grid;
+      gap: 10px;
+    }
+    .compact-item {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(18, 52, 61, 0.05);
+      line-height: 1.45;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.55;
+    }
+    li {
+      margin: 0 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.66);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(120, 97, 75, 0.14);
+    }
+    th {
+      color: var(--deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(18, 52, 61, 0.05);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    figure {
+      margin: 0;
+    }
+    .figure-card {
+      padding: 16px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #fffdf9, #f8f2e9);
+      border: 1px solid rgba(113, 92, 70, 0.16);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .figure-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(17, 42, 48, 0.12);
+    }
+    .pipeline-figure {
+      margin-top: 6px;
+    }
+    .pipeline-figure img {
+      width: 100%;
+      max-height: 700px;
+      object-fit: contain;
+    }
+    .pipeline-figure figcaption {
+      max-width: none;
+      margin-top: 14px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(112, 93, 74, 0.14);
+      background: white;
+    }
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .matrix-points {
+      display: grid;
+      gap: 12px;
+    }
+    .matrix-point {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(18, 52, 61, 0.05);
+      border: 1px solid rgba(18, 52, 61, 0.08);
+    }
+    .matrix-point strong {
+      color: var(--deep);
+    }
+    .footer-tag {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .appendix {
+      background:
+        radial-gradient(circle at top right, rgba(199, 127, 74, 0.1), transparent 22rem),
+        linear-gradient(180deg, #fffaf4, #f8f1e5);
+    }
+    .appendix::before {
+      background: linear-gradient(90deg, var(--accent), #e2b487);
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (max-width: 1100px) {
+      .rail {
+        position: static;
+        width: auto;
+        margin: 18px 18px 0;
+      }
+      .wrap {
+        margin-left: 0;
+        padding-top: 18px;
+      }
+    }
+    @media (max-width: 860px) {
+      .slide,
+      .slide.cover {
+        min-height: auto;
+      }
+      .hero-grid,
+      .grid,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .slide-head {
+        flex-direction: column;
+        align-items: start;
+      }
+      h1 {
+        max-width: none;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      .rail {
+        display: none;
+      }
+      .wrap {
+        margin: 0;
+        padding: 0;
+      }
+      .slide {
+        min-height: 95vh;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail">
+    <h1>Thesis deck</h1>
+    <p>Main thesis readout with a short appendix benchmark.</p>
+    <nav>
+      <a href="#s1"><span class="index">1</span><span class="label">Thesis overview</span></a>
+      <a href="#s2"><span class="index">2</span><span class="label">Question and rules</span></a>
+      <a href="#s3"><span class="index">3</span><span class="label">Data and leakage</span></a>
+      <a href="#s4"><span class="index">4</span><span class="label">Method arc</span></a>
+      <a href="#s5"><span class="index">5</span><span class="label">Pipeline</span></a>
+      <a href="#s6"><span class="index">6</span><span class="label">Results snapshot</span></a>
+      <a href="#s7"><span class="index">7</span><span class="label">Family sensitivity</span></a>
+      <a href="#s8"><span class="index">8</span><span class="label">Transcript sensitivity</span></a>
+      <a href="#s9"><span class="index">9</span><span class="label">Main ordinal readout</span></a>
+      <a href="#s10"><span class="index">10</span><span class="label">Bottom line</span></a>
+      <a href="#s11"><span class="index">11</span><span class="label">Appendix benchmark</span></a>
+    </nav>
+  </aside>
+
+  <main class="wrap">
+    <section class="slide cover" id="s1">
+      <div class="eyebrow">Slide 1 · Thesis overview</div>
+      <div class="hero-grid">
+        <div>
+          <h1>Predicting RIFL from parent-child transcripts</h1>
+          <div class="take">The thesis asks which representation and modeling level produce the strongest leakage-safe signal in the final combined dataset.</div>
+          <p class="lede">This presentation stays thesis-first: the main story is grouped family cross-validation on the cleaned combined CCM+KFP package, and the ordinal matrices are used to explain what the best saved models are actually getting right and wrong.</p>
+          <div class="metric-strip">
+            <div class="metric">Main regression: 0.4151 val MAE</div>
+            <div class="metric alt">Main ordinal: 0.3180 QWK</div>
+            <div class="metric">528 transcripts</div>
+            <div class="metric alt">314 families</div>
+          </div>
+        </div>
+        <div class="hero-note">
+          <strong>Core framing</strong><br>
+          We are not comparing arbitrary models in the abstract. We are asking which setup gives the most defensible RIFL prediction signal once family leakage, mixed transcript sources, and threshold interpretation are handled explicitly.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s2">
+      <div class="eyebrow">Slide 2 · Question and rules</div>
+      <div class="slide-head">
+        <div>
+          <h2>Same scale, different evaluation track</h2>
+          <div class="take">The thesis track and the appendix benchmark use the same underlying RIFL summary scale, but they should still be read as separate benchmarks.</div>
+        </div>
+        <div class="pill">Read before comparing</div>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="compact-list">
+            <div class="compact-item"><strong>Thesis track:</strong> `RIFL_Total`, grouped CV by family, main regression metric is validation MAE.</div>
+            <div class="compact-item"><strong>Ordinal thesis track:</strong> same grouped-CV package, reframed as low/medium/high and scored with QWK.</div>
+            <div class="compact-item"><strong>Supervisor appendix:</strong> `RIFL_avg`, fixed `317/74/71` split, retained as context only.</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Scale clarification</h3>
+            <p>`RIFL_Total` in the thesis package and `RIFL_avg` in the appendix benchmark package refer to the same underlying 1-5 RIFL summary scale. The names differ by source package, and some CCM Block rows use rounded summary values rather than exact item means.</p>
+          </div>
+          <div class="card">
+            <h3>Why the appendix stays separate</h3>
+            <p>The appendix benchmark still should not be ranked against the thesis leaderboard because it comes from a separate fixed-split benchmark package with different row coverage or subsets, while the thesis story uses grouped CV by family; one appendix classifier row also uses rounded labels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s3">
+      <div class="eyebrow">Slide 3 · Data and leakage</div>
+      <div class="slide-head">
+        <div>
+          <h2>Grouped family CV was a requirement</h2>
+          <div class="take">The main data constraint is repeated family structure inside a small, heterogeneous transcript collection.</div>
+        </div>
+        <div class="pill">Methodological constraint</div>
+      </div>
+      <div class="grid">
+        <div class="cards">
+          <div class="card">
+            <h3>Dataset scope</h3>
+            <p>The final thesis package contains <strong>528 transcripts across 314 families</strong> after cleaning, alignment, and usable-row filtering.</p>
+          </div>
+          <div class="card">
+            <h3>Leakage risk</h3>
+            <p>Multiple transcripts can belong to the same family, so random splits would leak family-specific information into validation folds.</p>
+          </div>
+          <div class="card">
+            <h3>Source heterogeneity</h3>
+            <p>The story combines CCM and KFP rather than relying only on legacy book-only CCM data.</p>
+          </div>
+          <div class="card">
+            <h3>Score nuance</h3>
+            <p>Some CCM Block rows use rounded summary scores, which reinforces the need for careful interpretation and conservative evaluation.</p>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Practical conclusion</strong><br>
+          The grouped family CV harness is part of the thesis contribution. It is not just a convenience choice around model training; it is the mechanism that keeps the main leaderboard leakage-safe and defensible.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s4">
+      <div class="eyebrow">Slide 4 · Method arc</div>
+      <div class="slide-head">
+        <div>
+          <h2>The gains came from family-aware hybrid modeling</h2>
+        </div>
+        <div class="pill">Milestones + contrast</div>
+      </div>
+      <div class="grid">
+        <div>
+          <table>
+            <tr><th>Stage</th><th>Score (MAE)</th><th>Why it matters</th></tr>
+            <tr><td>Combined numeric rerun</td><td>0.5280</td><td>Numeric-only transcript features remained clearly weaker on the combined data.</td></tr>
+            <tr><td>Targeted transcript rerun</td><td>0.4797</td><td>Even the screened transcript rerun stayed below the original transcript benchmark.</td></tr>
+            <tr><td>Combined transcript benchmark</td><td>0.4626</td><td>Best transcript regression baseline in the final grouped-CV package.</td></tr>
+            <tr><td>Family aggregation probe</td><td>0.4265</td><td>First clear lift from leaving transcript-level prediction.</td></tr>
+            <tr><td>Final targeted family sweep</td><td>0.4151</td><td>Best saved grouped-CV regression headline.</td></tr>
+            <tr><td>Legacy numeric baseline</td><td>0.3475</td><td>Early book-only CCM reference, not the final thesis regime.</td></tr>
+          </table>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>What did not win</h3>
+            <p>Frozen encoders by themselves were not enough, and transcript-only numeric reruns stayed weak on the cleaned combined data.</p>
+          </div>
+          <div class="card">
+            <h3>What helped</h3>
+            <p>Family aggregation plus longformer + numeric/proxy/meta hybrid features produced the main thesis gain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s5">
+      <div class="eyebrow">Slide 5 · Pipeline</div>
+      <div class="slide-head">
+        <div>
+          <h2>The architecture includes the evaluation harness</h2>
+          <div class="take">Inputs, feature routes, and grouped evaluation are all part of the final system story.</div>
+        </div>
+        <div class="pill">System view</div>
+      </div>
+      <figure class="figure-card pipeline-figure">
+        <img src="architecture_pipeline.svg" alt="Architecture pipeline">
+        <figcaption>Left-to-right view of data sources, cleaning and alignment, feature construction, grouped family cross-validation, and the final result outputs used in the deck.</figcaption>
+      </figure>
+    </section>
+
+    <section class="slide" id="s6">
+      <div class="eyebrow">Slide 6 · Results snapshot</div>
+      <div class="slide-head">
+        <div>
+          <h2>One regression headline, three ordinal readouts</h2>
+          <div class="take">The family hybrid regression model is the main thesis result, and the ordinal rows show what the signal looks like under categorical framing.</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <table>
+            <tr><th>Role</th><th>Task</th><th>Level</th><th>Score</th></tr>
+            <tr><td>Main headline</td><td>Regression</td><td>Family</td><td>0.4151 val MAE</td></tr>
+            <tr><td>Best family sensitivity (quantile bins)</td><td>Quantile 3-bin</td><td>Family</td><td>0.4189 QWK</td></tr>
+            <tr><td>Best transcript sensitivity (quantile bins)</td><td>Quantile 3-bin</td><td>Transcript</td><td>0.4108 QWK</td></tr>
+            <tr><td>Main transcript ordinal (fixed bins)</td><td>Fixed 3-bin</td><td>Transcript</td><td>0.3180 QWK</td></tr>
+          </table>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Family quantile vs fixed-bin</h3>
+            <p><strong>0.4189</strong> versus <strong>0.2717</strong> QWK shows how much balanced classes help ordinal ranking.</p>
+          </div>
+          <div class="card">
+            <h3>Transcript quantile vs fixed-bin</h3>
+            <p><strong>0.4108</strong> versus <strong>0.3180</strong> QWK shows the same class-balance pattern at transcript level.</p>
+          </div>
+          <div class="card">
+            <h3>Main interpretation rule</h3>
+            <p>Compare MAE only against MAE rows and QWK only against QWK rows. The models are solving related but distinct tasks.</p>
+          </div>
+          <div class="card">
+            <h3>Why there are two transcript rows</h3>
+            <p>The quantile row is the best transcript sensitivity score when the classes are rebalanced. The fixed-bin row is the main transcript ordinal result because its thresholds stay fixed and easier to defend.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s7">
+      <div class="eyebrow">Slide 7 · Family sensitivity</div>
+      <div class="slide-head">
+        <div>
+          <h2>Balanced classes unlock the strongest ordinal sensitivity result</h2>
+          <div class="take">The family quantile-bin matrix is the strongest saved ordinal run because the ranking problem becomes nearly balanced.</div>
+        </div>
+        <div class="pill">Sensitivity evidence</div>
+      </div>
+      <div class="grid">
+        <figure class="figure-card">
+          <img src="cm_family_quantile.png" alt="Family quantile confusion matrix">
+          <figcaption>Family-level quantile binning produces almost perfectly balanced classes, which reduces majority-class distortion and improves overall ordinal agreement.</figcaption>
+        </figure>
+        <div class="matrix-points">
+          <div class="matrix-point"><strong>Model:</strong> `family_longformer_plus_numeric_proxy_meta` on family quantile 3-bin labels.</div>
+          <div class="matrix-point"><strong>QWK:</strong> 0.4189.</div>
+          <div class="matrix-point"><strong>Balanced accuracy:</strong> 0.4947.</div>
+          <div class="matrix-point"><strong>Macro F1:</strong> 0.4920.</div>
+          <div class="matrix-point"><strong>Thresholds:</strong> [3.1515, 3.7273].</div>
+          <div class="matrix-point"><strong>Class balance:</strong> low/medium/high = 105/104/105.</div>
+          <div class="matrix-point"><strong>Why not main ordinal?</strong> Thresholds vary by fold, so it is best presented as sensitivity support rather than the main threshold-based thesis readout.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s8">
+      <div class="eyebrow">Slide 8 · Transcript sensitivity</div>
+      <div class="slide-head">
+        <div>
+          <h2>Transcript ordinal signal strengthens when class balance improves</h2>
+          <div class="take">The transcript quantile-bin result shows that imbalance, not only model capacity, is a major limiter in the categorical task.</div>
+        </div>
+        <div class="pill">Transcript quantile sensitivity</div>
+      </div>
+      <div class="grid">
+        <figure class="figure-card">
+          <img src="cm_transcript_quantile.png" alt="Transcript quantile confusion matrix">
+          <figcaption>The transcript-level quantile matrix is useful because it shows the text signal is present and becomes much clearer once the low, medium, and high classes are better balanced.</figcaption>
+        </figure>
+        <div class="matrix-points">
+          <div class="matrix-point"><strong>Model:</strong> `longformer_plus_numeric_proxy_meta` on transcript quantile 3-bin labels.</div>
+          <div class="matrix-point"><strong>QWK:</strong> 0.4108.</div>
+          <div class="matrix-point"><strong>Balanced accuracy:</strong> 0.5552.</div>
+          <div class="matrix-point"><strong>Macro F1:</strong> 0.5505.</div>
+          <div class="matrix-point"><strong>Role in the deck:</strong> Strong transcript-level robustness evidence, but still sensitivity-only because thresholds vary by fold.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s9">
+      <div class="eyebrow">Slide 9 · Main ordinal readout</div>
+      <div class="slide-head">
+        <div>
+          <h2>Fixed thresholds make this the main categorical interpretation</h2>
+          <div class="take">The transcript fixed-bin model is easier to defend because the cut points are stable and directly explainable.</div>
+        </div>
+        <div class="pill">Main ordinal story</div>
+      </div>
+      <div class="grid">
+        <figure class="figure-card">
+          <img src="cm_transcript_fixed.png" alt="Transcript fixed confusion matrix">
+          <figcaption>The fixed-bin matrix shows the cost of stability: the low class is much smaller, so performance drops relative to the quantile runs even though the thresholds are cleaner to explain.</figcaption>
+        </figure>
+        <div class="matrix-points">
+          <div class="matrix-point"><strong>Model:</strong> `longformer_frozen` on transcript fixed 3-bin labels.</div>
+          <div class="matrix-point"><strong>QWK:</strong> 0.3180.</div>
+          <div class="matrix-point"><strong>Balanced accuracy:</strong> 0.5409.</div>
+          <div class="matrix-point"><strong>Macro F1:</strong> 0.5081.</div>
+          <div class="matrix-point"><strong>Stable thresholds:</strong> [2.5000, 4.0000] with class balance low/medium/high = 52/324/152.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s10">
+      <div class="eyebrow">Slide 10 · Bottom line</div>
+      <div class="slide-head">
+        <div>
+          <h2>Main Takeaways</h2>
+          <div class="take">Family-aware hybrid modeling helped most, and the fixed-bin transcript model provides the clearest ordinal interpretation.</div>
+        </div>
+        <div class="pill">Recommendation</div>
+      </div>
+      <div class="grid">
+        <div class="cards">
+          <div class="card">
+            <h3>Main thesis headline</h3>
+            <p><strong>0.4151 val MAE</strong> from the family hybrid regression model is the clearest final result to lead with.</p>
+          </div>
+          <div class="card">
+            <h3>Main ordinal interpretation</h3>
+            <p><strong>0.3180 QWK</strong> from the transcript fixed-bin model is the most stable threshold-based readout.</p>
+          </div>
+          <div class="card">
+            <h3>What improved scores</h3>
+            <p>Family aggregation and hybrid longformer + numeric/proxy/meta features drove the main combined-data gains.</p>
+          </div>
+          <div class="card">
+            <h3>Best next step</h3>
+            <p>Collect more low-RIFL examples and test family-aware sequence models that can use transcript context without leakage.</p>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Closing statement</strong><br>
+          The project did not simply find a model with a slightly better score. It clarified which evaluation setup is defensible, which feature combinations matter, and how the ordinal task changes once threshold stability and class balance are made explicit.
+        </div>
+      </div>
+    </section>
+
+    <section class="slide appendix" id="s11">
+      <div class="eyebrow">Slide 11 · Appendix benchmark</div>
+      <div class="slide-head">
+        <div>
+          <h2>Useful context, not a replacement leaderboard</h2>
+          <div class="take">The appendix uses the same underlying RIFL summary scale, but it remains separate because it was built under a different benchmark design.</div>
+        </div>
+        <div class="pill">Appendix only</div>
+      </div>
+      <div class="grid">
+        <div>
+          <table>
+            <tr><th>Item</th><th>Setup</th><th>Task</th><th>Score</th></tr>
+            <tr><td>Full-set benchmark</td><td>Provided 1024 + top275 linear SVR</td><td>Regression</td><td>0.4017 test MAE</td></tr>
+            <tr><td>Action-subset benchmark</td><td>My Distil + PCA</td><td>Regression</td><td>0.3801 test MAE</td></tr>
+            <tr><td>Attached-table classifier</td><td>Provided 1024 + top275 RF</td><td>Classification</td><td>0.4655 test QWK</td></tr>
+          </table>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>What stayed the same</h3>
+            <p>`RIFL_Total` in the thesis package and `RIFL_avg` in the appendix benchmark package refer to the same underlying 1-5 RIFL summary scale. The names differ by source package, and some CCM Block rows use rounded summary values rather than exact item means.</p>
+          </div>
+          <div class="card">
+            <h3>Why it is still separate</h3>
+            <p>The appendix benchmark still should not be ranked against the thesis leaderboard because it comes from a separate fixed-split benchmark package with different row coverage or subsets, while the thesis story uses grouped CV by family; one appendix classifier row also uses rounded labels.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-tag">Appendix context only · not part of the grouped-CV thesis leaderboard</div>
+    </section>
+  </main>
+</body>
+</html>
